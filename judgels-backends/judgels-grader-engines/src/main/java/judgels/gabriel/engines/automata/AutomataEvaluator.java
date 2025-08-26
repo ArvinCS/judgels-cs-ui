@@ -55,6 +55,9 @@ public class AutomataEvaluator implements Evaluator {
 
         sandbox.setTimeLimitInMilliseconds(timeLimitInMilliseconds);
         sandbox.setMemoryLimitInKilobytes(memoryLimitInKilobytes);
+        if (machine.getName().equals("Go")) {
+            sandbox.setOpenFilesLimit(100);
+        }
 
         this.verdictParser = new TestCaseVerdictParser();
         this.scorer = scorer;

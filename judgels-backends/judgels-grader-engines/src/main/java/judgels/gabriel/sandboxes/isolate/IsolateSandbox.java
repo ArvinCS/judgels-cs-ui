@@ -39,6 +39,7 @@ public class IsolateSandbox implements Sandbox {
     private int memoryLimit;
     private int fileSizeLimit;
     private int maxProcesses;
+    private int openFilesLimit;
 
     public IsolateSandbox(String isolatePath, int boxId) {
         this.isolatePath = isolatePath;
@@ -47,6 +48,7 @@ public class IsolateSandbox implements Sandbox {
         this.filenames = Sets.newHashSet();
         this.fileSizeLimit = 100 * 1024;
         this.maxProcesses = 50;
+        this.openFilesLimit = 64; // Default by isolate
 
         LOGGER.info("Initialization of Isolate box {} started.", boxId);
         initIsolate();
@@ -92,6 +94,11 @@ public class IsolateSandbox implements Sandbox {
     @Override
     public void setMemoryLimitInKilobytes(int memoryLimitInKilobytes) {
         this.memoryLimit = memoryLimitInKilobytes;
+    }
+
+    @Override
+    public void setOpenFilesLimit(int openFilesLimit) {
+        this.openFilesLimit = openFilesLimit;
     }
 
     @Override
@@ -195,6 +202,10 @@ public class IsolateSandbox implements Sandbox {
 
         if (fileSizeLimit > 0) {
             sandboxedCommand.add("-f" + fileSizeLimit);
+        }
+
+        if (openFilesLimit > 0) {
+            sandboxedCommand.add("-n" + openFilesLimit);
         }
 
         if (standardInput != null) {
