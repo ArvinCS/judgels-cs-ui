@@ -92,6 +92,9 @@ public class Communicator {
         solutionSandbox.setTimeLimitInMilliseconds(timeLimitInMilliseconds);
         solutionSandbox.setWallTimeLimitInMilliseconds(wallTimeLimitInMilliseconds);
         solutionSandbox.setMemoryLimitInKilobytes(memoryLimitInKilobytes);
+        if (solutionLanguage.getName().equals("Go")) {
+            solutionSandbox.setOpenFilesLimit(100);
+        }
 
         communicatorSandbox.addFile(new File(communicationDir, communicatorExecutableFilename));
         File communicatorExecutableFile = communicatorSandbox.getFile(communicatorExecutableFilename);

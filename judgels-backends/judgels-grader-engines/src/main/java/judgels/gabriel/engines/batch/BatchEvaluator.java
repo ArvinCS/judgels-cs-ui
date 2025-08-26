@@ -55,6 +55,9 @@ public class BatchEvaluator implements Evaluator {
 
         sandbox.setTimeLimitInMilliseconds(timeLimitInMilliseconds);
         sandbox.setMemoryLimitInKilobytes(memoryLimitInKilobytes);
+        if (language.getName().equals("Go")) {
+            sandbox.setOpenFilesLimit(100);
+        }
 
         this.verdictParser = new TestCaseVerdictParser();
         this.scorer = scorer;

@@ -37,6 +37,9 @@ public class FunctionalCompiler implements Compiler {
 
         sandbox.setTimeLimitInMilliseconds(20 * 1000);
         sandbox.setMemoryLimitInKilobytes(1024 * 1024);
+        if (language.getName().equals("Go")) {
+            sandbox.setOpenFilesLimit(100);
+        }
 
         sandbox.resetRedirections();
         sandbox.redirectStandardOutput(COMPILATION_OUTPUT_FILENAME);

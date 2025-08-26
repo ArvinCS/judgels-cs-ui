@@ -57,6 +57,9 @@ public class CustomScorer implements Scorer {
 
         sandbox.setTimeLimitInMilliseconds(10 * 1000);
         sandbox.setMemoryLimitInKilobytes(1024 * 1024);
+        if (language.getName().equals("Go")) {
+            sandbox.setOpenFilesLimit(100);
+        }
 
         this.sandbox = sandbox;
         this.executableFilename = language.getExecutableFilename(scorerFile.getName());

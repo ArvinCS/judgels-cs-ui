@@ -12,6 +12,7 @@ public interface Sandbox {
     void setTimeLimitInMilliseconds(int timeLimit);
     void setWallTimeLimitInMilliseconds(int timeLimit);
     void setMemoryLimitInKilobytes(int memoryLimit);
+    void setOpenFilesLimit(int openFilesLimit);
     void resetRedirections();
     void redirectStandardInput(String filenameInsideThisSandbox);
     void redirectStandardOutput(String filenameInsideThisSandbox);

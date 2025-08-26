@@ -56,6 +56,9 @@ public class FakeSandbox implements Sandbox {
     public void setMemoryLimitInKilobytes(int memoryLimit) {}
 
     @Override
+    public void setOpenFilesLimit(int openFilesLimit) {}
+
+    @Override
     public void resetRedirections() {
         standardInput = null;
         standardOutput = null;
